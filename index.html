@@ -1,386 +1,288 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simisola Oyetunde - Energy & Pipeline GIS Portfolio</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f5f5f5;
-            color: #333;
-        }
-        header {
-            background: linear-gradient(135deg, #0079c1 0%, #005e9c 100%);
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            border-bottom: 4px solid #ffc222;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 2rem;
-        }
-        h1 {
-            margin: 0;
-            font-size: 2.5rem;
-        }
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            margin-top: 0.5rem;
-        }
-        .bio {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-            border-top: 4px solid #0079c1;
-        }
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        .project-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: transform 0.2s;
-            border-left: 4px solid #0079c1;
-        }
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .project-card h3 {
-            margin-top: 0;
-            color: #0079c1;
-            font-size: 1.2rem;
-        }
-        .project-meta {
-            font-size: 0.9rem;
-            color: #7f8c8d;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .arcgis-badge {
-            display: inline-block;
-            background: #0079c1;
-            color: white;
-            font-size: 0.8rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            margin-right: 0.5rem;
-        }
-        .esri-badge {
-            display: inline-block;
-            background: #004575;
-            color: white;
-            font-size: 0.8rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            margin-right: 0.5rem;
-        }
-        .fme-badge {
-            display: inline-block;
-            background: #6db33f;
-            color: white;
-            font-size: 0.8rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            margin-right: 0.5rem;
-        }
-        .dashboard-badge {
-            display: inline-block;
-            background: #8c4799;
-            color: white;
-            font-size: 0.8rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            margin-right: 0.5rem;
-        }
-        .project-link {
-            display: inline-block;
-            background: #0079c1;
-            color: white;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            border-radius: 4px;
-            margin-top: 1rem;
-            font-size: 0.9rem;
-            transition: background 0.2s;
-        }
-        .project-link:hover {
-            background: #005a9c;
-        }
-        footer {
-            text-align: center;
-            padding: 2rem;
-            background: #1a2b3c;
-            color: white;
-            margin-top: 3rem;
-            border-top: 4px solid #ffc222;
-        }
-        .contact-links {
-            text-align: center;
-            margin: 3rem 0;
-        }
-        .contact-links a {
-            color: #0079c1;
-            text-decoration: none;
-            margin: 0 1rem;
-            font-weight: 500;
-        }
-        .contact-links a:hover {
-            text-decoration: underline;
-            color: #005a9c;
-        }
-        .skills-section {
-            margin-top: 3rem;
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            border-left: 4px solid #ffc222;
-        }
-        .skills-section h2 {
-            color: #0079c1;
-            margin-top: 0;
-        }
-        .impact-highlight {
-            background: #e1f0fa;
-            padding: 1rem;
-            border-radius: 8px;
-            margin: 1rem 0;
-            border-left: 4px solid #0079c1;
-        }
-        .tool-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-        .tool-category {
-            background: #f8f9fa;
-            padding: 1rem;
-            border-radius: 8px;
-        }
-        .tool-category h4 {
-            color: #0079c1;
-            margin: 0 0 0.8rem 0;
-            border-bottom: 2px solid #ffc222;
-            padding-bottom: 0.3rem;
-        }
-        .tool-items {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .tool-item {
-            background: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            border: 1px solid #dee2e6;
-        }
-        .tool-item.arcgis {
-            background: #0079c1;
-            color: white;
-            border: none;
-        }
-        .tool-item.fme {
-            background: #6db33f;
-            color: white;
-            border: none;
-        }
-        .tool-item.esri {
-            background: #004575;
-            color: white;
-            border: none;
-        }
-        .certification-banner {
-            background: #1a2b3c;
-            color: white;
-            padding: 1rem;
-            border-radius: 8px;
-            margin: 2rem 0;
-            text-align: center;
-        }
-        .certification-banner i {
-            color: #ffc222;
-            margin-right: 0.5rem;
-        }
-    </style>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Simisola Oyetunde — GIS, electric utility networks, energy, remote sensing and geospatial automation.">
+  <meta name="theme-color" content="#102a43">
+  <title>Simisola Oyetunde | GIS & Geospatial Portfolio</title>
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #526575;
+      --navy: #102a43;
+      --blue: #176b87;
+      --teal: #168b83;
+      --gold: #e8b44f;
+      --paper: #f4f7f8;
+      --white: #fff;
+      --line: #dce5e9;
+      --shadow: 0 12px 32px rgba(16,42,67,.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 16px/1.7 Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero {
+      color: var(--white); padding: 76px 0 58px;
+      background: radial-gradient(circle at 85% 15%, rgba(22,139,131,.32), transparent 30%),
+                  linear-gradient(125deg, #102a43 0%, #174b63 58%, #176b87 100%);
+      border-bottom: 5px solid var(--gold);
+    }
+    .eyebrow {
+      color: #a9ded8; text-transform: uppercase; letter-spacing: .16em;
+      font-size: .76rem; font-weight: 800;
+    }
+    h1 { margin: 12px 0 8px; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.06; letter-spacing: -.045em; }
+    .role { max-width: 780px; color: #e4f0f3; font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 18px 0; }
+    .intro { max-width: 760px; color: #d1e0e7; margin: 0; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 17px; border-radius: 999px; font-weight: 700;
+      text-decoration: none; border: 1px solid rgba(255,255,255,.35); color: white;
+    }
+    .button.primary { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    nav { background: #fff; border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; gap: 24px; overflow-x: auto; padding-top: 13px; padding-bottom: 13px; }
+    nav a { color: var(--muted); text-decoration: none; white-space: nowrap; font-size: .92rem; font-weight: 700; }
+    nav a:hover { color: var(--teal); }
+    main { padding: 42px 0 64px; }
+    section { margin: 0 0 48px; scroll-margin-top: 30px; }
+    .section-head { margin-bottom: 20px; }
+    .section-kicker { color: var(--teal); text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 800; }
+    h2 { margin: 4px 0 8px; color: var(--navy); font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; }
+    h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.18rem; line-height: 1.35; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); max-width: 850px; font-size: 1.05rem; }
+    .panel, .card, .experience, .education {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .panel { padding: 26px; }
+    .impact {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px;
+    }
+    .impact div { background: #edf5f6; border-radius: 13px; padding: 15px; }
+    .impact strong { display: block; color: var(--blue); font-size: 1.15rem; }
+    .impact span { color: var(--muted); font-size: .86rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .card { padding: 23px; display: flex; flex-direction: column; min-height: 100%; }
+    .card p { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 7px 0 14px; }
+    .tag { background: #eaf2f4; color: #20566a; border-radius: 999px; padding: 4px 10px; font-size: .76rem; font-weight: 700; }
+    .tag.current { background: #e3f3ef; color: #126b5f; }
+    .card-link { margin-top: auto; padding-top: 8px; font-weight: 800; text-decoration: none; }
+    .experience, .education { padding: 23px 25px; margin-bottom: 15px; }
+    .meta { color: var(--teal); font-size: .88rem; font-weight: 800; margin-bottom: 8px; }
+    ul { margin: 10px 0 0; padding-left: 21px; color: var(--muted); }
+    li { margin: 5px 0; }
+    .skills { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .skill-group { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 18px; }
+    .skill-group h3 { font-size: 1rem; }
+    .skill-group p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .contact {
+      background: var(--navy); color: white; border-radius: var(--radius);
+      padding: 30px; display: flex; justify-content: space-between; gap: 24px; align-items: center;
+    }
+    .contact h2 { color: white; }
+    .contact p { color: #d1e0e7; margin: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a { color: white; text-decoration: none; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 9px 13px; font-weight: 700; white-space: nowrap; }
+    footer { color: var(--muted); text-align: center; padding: 24px 0 34px; font-size: .88rem; }
+    @media (max-width: 760px) {
+      .hero { padding: 56px 0 42px; }
+      .grid, .skills { grid-template-columns: 1fr; }
+      .impact { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; }
+      .wrap { width: min(100% - 28px, 1120px); }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Simisola Oyetunde</h1>
-        <div class="subtitle">Energy & Pipeline GIS Specialist | ArcGIS Pro | FME | Python | PostGIS</div>
-        <div class="subtitle">📍 Calgary, AB | 🌍 Open to remote opportunities</div>
-        <p>Enterprise GIS, Remote Sensing, and Pipeline Monitoring Solutions | Digitization, Georeferencing, QA/QC</p>
-    </header>
-
-    <div class="container">
-        <section class="bio">
-            <h2><i class="fas fa-map-marked-alt" style="color: #0079c1; margin-right: 0.5rem;"></i> About Me</h2>
-            <p>Geospatial professional with 10+ years of experience delivering GIS and remote sensing solutions for the energy and pipeline sector. Expert in <strong>ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise, FME, Python, and PostGIS</strong>. Skilled in spatial data automation, QA/QC workflows, digitization, georeferencing, and generating operational dashboards and actionable geospatial insights for decision-making.</p>
-            
-            <div class="impact-highlight">
-                <strong><i class="fas fa-chart-line" style="color: #0079c1;"></i> Key Impact:</strong> Automated pipeline monitoring workflows reducing reporting from 2+ hours to ~3 minutes • Generated 140+ radar anomaly alerts • Delivered 22 early oil spill reports • Operational dashboards used by 50+ stakeholders
-            </div>
-
-            <h3>Core Competencies</h3>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
-                <ul style="margin: 0;">
-                    <li><strong>ArcGIS Platform:</strong> Pro, Enterprise, Online, Dashboards, Experience Builder, StoryMaps</li>
-                    <li><strong>Pipeline & Energy GIS:</strong> ROW monitoring, spatial risk assessment, change detection</li>
-                    <li><strong>Spatial Analysis:</strong> Buffer, proximity, network, suitability modeling</li>
-                </ul>
-                <ul style="margin: 0;">
-                    <li><strong>Automation & ETL:</strong> FME, ArcPy, ModelBuilder, ArcGIS Notebooks</li>
-                    <li><strong>Data Management:</strong> QA/QC, geodatabase admin, schema design, coordinate system validation</li>
-                    <li><strong>Cartography:</strong> Web maps, story maps, dashboards, professional map production</li>
-                </ul>
-            </div>
-        </section>
-
-        <h2 style="text-align: center; color: #0079c1;">Featured Energy & Pipeline Projects</h2>
-        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Delivering spatial solutions across the ArcGIS platform for pipelines and energy monitoring</p>
-        
-        <div class="projects-grid">
-            <!-- Project 1: Offshore Anomaly Dashboard -->
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="dashboard-badge">ArcGIS Dashboards</span>
-                    <span class="fme-badge">FME</span>
-                </div>
-                <h3>Offshore Anomaly Surveillance Dashboard</h3>
-                <p>Transformed radar anomaly detection from static reports to interactive <strong>ArcGIS Dashboard</strong> integrating SCiN and third-party data. Automated workflow reduced processing time from 2+ hours to 3 minutes. Supports 25+ stakeholders with real-time operational insights for offshore oil fields.</p>
-                <p><strong>Key Technologies:</strong> ArcGIS Dashboards, ArcGIS Enterprise, FME, Portal for ArcGIS, Python</p>
-                <a href="Value%20Slide%20for%20Offshore%20Anomaly%20Detection%20Monitoring%20Report.pdf" class="project-link" target="_blank"><i class="fas fa-chart-bar"></i> View Dashboard Case Study</a>
-            </div>
-
-            <!-- Project 2: Pipeline ROW Monitoring -->
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="arcgis-badge">ArcGIS Pro</span>
-                    <span class="fme-badge">FME</span>
-                </div>
-                <h3>Pipeline ROW Encroachment Monitoring System</h3>
-                <p>Automated pipeline right-of-way monitoring using ArcGIS Pro, FME, and Python. Integrated satellite imagery for change detection, performed <strong>digitization, georeferencing, and QA/QC</strong> of spatial datasets. Generated standardized reports and maps for regulatory compliance. Detected 23 encroachments in first year.</p>
-                <p><strong>Key Technologies:</strong> ArcGIS Pro, FME, ArcGIS Online, Python, Image Analysis</p>
-                <a href="RS-Desktop%20SCiN%20Wide%20Pipeline%20ROW%20Encroachment%20Study.pdf" class="project-link" target="_blank"><i class="fas fa-map"></i> View Study</a>
-            </div>
-
-            <!-- Project 3: Radar Change Detection -->
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="arcgis-badge">ArcGIS Pro</span>
-                    <span class="esri-badge">Image Analyst</span>
-                </div>
-                <h3>Radar Satellite Change Detection</h3>
-                <p>Conducted multi-temporal radar change detection to identify land surface variations affecting pipelines. Produced analytical maps and reports for operational teams. Established workflow templates for ongoing monitoring.</p>
-                <p><strong>Key Technologies:</strong> ArcGIS Pro, Image Analyst, Radar Tools, ArcGIS Notebooks, Python</p>
-                <a href="radar-change-detection-20190305-20190329.pdf" class="project-link" target="_blank"><i class="fas fa-satellite"></i> View Analysis</a>
-            </div>
-
-            <!-- Project 4: Early Oil Spill Detection -->
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="arcgis-badge">ArcGIS Pro</span>
-                    <span class="fme-badge">Automation</span>
-                </div>
-                <h3>Early Oil Spill Detection Program</h3>
-                <p>Established operational oil spill detection for Bonga Field using radar satellite imagery. Automated workflow using ArcGIS Pro and Python ArcPy reduced report delivery time to 24 hours. Delivered 22 early anomaly reports in 2020 with 85% accuracy.</p>
-                <p><strong>Key Technologies:</strong> ArcGIS Pro, Image Analysis, FME, Python ArcPy</p>
-                <a href="Early%20Oil%20(Spill)%20Anomalies%20Detection%202nd%20January%202020%20(Bonga).pdf" class="project-link" target="_blank"><i class="fas fa-oil-can"></i> View Report</a>
-            </div>
-        </div>
-
-        <section class="skills-section">
-            <h2><i class="fas fa-cogs" style="color: #0079c1;"></i> Technical Expertise</h2>
-            
-            <div class="tool-grid">
-                <div class="tool-category">
-                    <h4><i class="fas fa-map"></i> ArcGIS Platform</h4>
-                    <div class="tool-items">
-                        <span class="tool-item arcgis">ArcGIS Pro</span>
-                        <span class="tool-item arcgis">ArcGIS Enterprise</span>
-                        <span class="tool-item arcgis">ArcGIS Online</span>
-                        <span class="tool-item arcgis">ArcGIS Dashboards</span>
-                        <span class="tool-item arcgis">Experience Builder</span>
-                        <span class="tool-item arcgis">StoryMaps</span>
-                        <span class="tool-item arcgis">Portal for ArcGIS</span>
-                    </div>
-                </div>
-                
-                <div class="tool-category">
-                    <h4><i class="fas fa-robot"></i> Automation & ETL</h4>
-                    <div class="tool-items">
-                        <span class="tool-item fme">FME</span>
-                        <span class="tool-item arcgis">ModelBuilder</span>
-                        <span class="tool-item arcgis">ArcPy</span>
-                        <span class="tool-item">Python</span>
-                        <span class="tool-item arcgis">ArcGIS Notebooks</span>
-                    </div>
-                </div>
-                
-                <div class="tool-category">
-                    <h4><i class="fas fa-satellite"></i> Remote Sensing</h4>
-                    <div class="tool-items">
-                        <span class="tool-item arcgis">Image Analyst</span>
-                        <span class="tool-item">Radar Analysis</span>
-                        <span class="tool-item">Change Detection</span>
-                        <span class="tool-item">Satellite Imagery</span>
-                    </div>
-                </div>
-                
-                <div class="tool-category">
-                    <h4><i class="fas fa-database"></i> Data Management</h4>
-                    <div class="tool-items">
-                        <span class="tool-item arcgis">Geodatabase</span>
-                        <span class="tool-item">PostGIS</span>
-                        <span class="tool-item">SQL Server</span>
-                        <span class="tool-item">QA/QC</span>
-                        <span class="tool-item">Digitization</span>
-                        <span class="tool-item">Georeferencing</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="certification-banner">
-                <i class="fas fa-certificate"></i> Registered Surveyor (SURCON) | Member Nigerian Institution of Surveyors (NIS)
-            </div>
-
-            <p style="text-align: center; margin-top: 1.5rem; color: #666;">
-                <strong>Additional Tools:</strong> Power BI, Microsoft Excel, ER Mapper, GeoPandas
-            </p>
-        </section>
-
-        <div class="contact-links">
-            <a href="https://www.linkedin.com/in/simisola-oyetunde/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a> |
-            <a href="https://github.com/simisola37" target="_blank"><i class="fab fa-github"></i> GitHub</a> |
-            <a href="mailto:simisola.oyetunde@gmail.com"><i class="fas fa-envelope"></i> Email</a> |
-            <a href="#"><i class="fas fa-file-pdf"></i> Resume</a>
-        </div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Geospatial systems · GIS · Remote sensing</div>
+      <h1>Simisola Oyetunde</h1>
+      <div class="role">GIS Technologist | Electric Utility GIS | ArcGIS Utility Network | Remote Sensing | Geospatial Automation</div>
+      <p class="intro">I work with geospatial data and technology to support better decisions across infrastructure, energy and the environment. My experience spans oil and gas GIS, pipeline monitoring, enterprise GIS, and electric utility network workflows.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">Explore my work</a>
+        <a class="button" href="https://www.linkedin.com/in/simisola-oyetunde/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+      </div>
     </div>
+  </header>
 
-    <footer>
-        <p>© 2026 Simisola Oyetunde | Energy & Pipeline GIS Portfolio | Calgary, AB</p>
-        <p style="font-size: 0.8rem; opacity: 0.8;">Specializing in pipeline monitoring, offshore surveillance, and automated geospatial solutions for the energy sector</p>
-    </footer>
+  <nav aria-label="Main navigation">
+    <div class="wrap">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Technical skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="about">
+      <div class="section-head">
+        <div class="section-kicker">A little about me</div>
+        <h2>Turning spatial data into useful information</h2>
+      </div>
+      <div class="panel">
+        <p class="lead">I am a geospatial professional with more than 10 years of experience in GIS and remote sensing, particularly in the energy and infrastructure space. I enjoy working across the full GIS workflow—from spatial data management and quality control to analysis, automation, mapping and communicating results.</p>
+        <p class="lead">My work has included pipeline right-of-way monitoring and offshore surveillance, and I am now applying and developing my skills in electric utility GIS and enterprise network management. I am also interested in how Python, machine learning and GeoAI can make geospatial workflows more efficient.</p>
+        <div class="impact">
+          <div><strong>10+ years</strong><span>GIS and remote sensing experience</span></div>
+          <div><strong>Energy + utilities</strong><span>Experience across infrastructure sectors</span></div>
+          <div><strong>MEng</strong><span>Geomatics Engineering, University of Calgary</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <div class="section-kicker">Professional experience</div>
+        <h2>Where I apply my skills</h2>
+      </div>
+      <article class="experience">
+        <div class="meta">September 2026 – Present · Lethbridge, Alberta</div>
+        <h3>GIS Technologist | Electric Utility</h3>
+        <p>City of Lethbridge</p>
+        <ul>
+          <li>Support enterprise GIS operations for the electric utility, including spatial data maintenance, editing and quality assurance.</li>
+          <li>Work with ArcGIS Pro and ArcGIS Enterprise workflows in an electric utility environment.</li>
+          <li>Build practical knowledge of ArcGIS Utility Network concepts, network data management and subnetwork maintenance.</li>
+          <li>Contribute to workflow improvement and automation for repeatable GIS tasks.</li>
+        </ul>
+      </article>
+      <article class="experience">
+        <div class="meta">Previous experience · Energy and pipeline sector</div>
+        <h3>GIS, Surveying and Remote Sensing</h3>
+        <p>Geospatial work supporting energy operations and infrastructure monitoring.</p>
+        <ul>
+          <li>Supported pipeline right-of-way monitoring, satellite-image interpretation, change detection and spatial reporting.</li>
+          <li>Worked on offshore radar anomaly surveillance and early oil-spill detection workflows.</li>
+          <li>Applied GIS automation, data validation, digitization, georeferencing and map production to operational requirements.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <div class="section-kicker">Selected work</div>
+        <h2>Projects & practical workflows</h2>
+        <p class="lead">A selection of work across electric utilities, energy GIS, remote sensing and geospatial automation. Some current utility workflows are presented at a high level and do not include internal data or implementation details.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="tags"><span class="tag current">Electric utility GIS</span><span class="tag">ArcGIS Pro</span><span class="tag">ArcGIS Enterprise</span></div>
+          <h3>Utility Network & enterprise GIS workflows</h3>
+          <p>Developing practical experience with electric utility GIS, network data maintenance, subnetworks, enterprise editing and versioned workflows. Focused on data quality, reliable updates and supporting day-to-day utility operations.</p>
+          <a class="card-link" href="https://www.esri.com/en-us/arcgis/products/arcgis-utility-network/overview" target="_blank" rel="noopener noreferrer">About ArcGIS Utility Network ↗</a>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag current">Workflow development</span><span class="tag">ArcPy</span><span class="tag">Python</span></div>
+          <h3>Work-order GIS workflow automation</h3>
+          <p>Developing an ArcGIS Pro workflow concept to create work-order spatial areas from selected assets, organize the resulting GIS information and support a repeatable editing process. This work explores how GIS tools can reduce manual steps and improve consistency.</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">Geodatabase</span><span class="tag">ArcGIS</span><span class="tag">QA/QC</span></div>
+          <h3>Personal to File Geodatabase migration</h3>
+          <p>Worked on batch conversion and validation approaches for migrating Personal Geodatabases to File Geodatabases, including checks for schema and domain completeness to support an ArcGIS Pro transition.</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">Pipeline GIS</span><span class="tag">Remote sensing</span><span class="tag">FME</span></div>
+          <h3>Pipeline right-of-way encroachment monitoring</h3>
+          <p>Applied satellite imagery, change detection, digitization, georeferencing and spatial quality checks to identify and report potential changes along pipeline rights-of-way.</p>
+          <a class="card-link" href="RS-Desktop%20SCiN%20Wide%20Pipeline%20ROW%20Encroachment%20Study.pdf" target="_blank" rel="noopener noreferrer">View project study ↗</a>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">Offshore surveillance</span><span class="tag">ArcGIS Dashboards</span><span class="tag">FME</span></div>
+          <h3>Offshore anomaly surveillance</h3>
+          <p>Contributed to a geospatial workflow that brought radar anomaly information into an operational dashboard, helping users review offshore monitoring results and supporting faster reporting.</p>
+          <a class="card-link" href="Value%20Slide%20for%20Offshore%20Anomaly%20Detection%20Monitoring%20Report.pdf" target="_blank" rel="noopener noreferrer">View case study ↗</a>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">Oil-spill monitoring</span><span class="tag">Radar imagery</span><span class="tag">ArcPy</span></div>
+          <h3>Early oil-spill anomaly detection</h3>
+          <p>Used radar satellite imagery and geospatial analysis to support early identification and reporting of potential offshore oil-spill anomalies.</p>
+          <a class="card-link" href="Early%20Oil%20(Spill)%20Anomalies%20Detection%202nd%20January%202020%20(Bonga).pdf" target="_blank" rel="noopener noreferrer">View report ↗</a>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">Radar</span><span class="tag">Change detection</span><span class="tag">Imagery analysis</span></div>
+          <h3>Radar satellite change detection</h3>
+          <p>Explored multi-temporal radar imagery to identify land-surface changes and produce analytical outputs for monitoring and assessment.</p>
+          <a class="card-link" href="radar-change-detection-20190305-20190329.pdf" target="_blank" rel="noopener noreferrer">View analysis ↗</a>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">Remote sensing</span><span class="tag">Portfolio</span></div>
+          <h3>Remote sensing project collection</h3>
+          <p>Explore additional remote sensing work, technical exercises and project material.</p>
+          <a class="card-link" href="remote-sensing/">Visit remote sensing portfolio ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div class="section-kicker">Tools of the trade</div>
+        <h2>Technical skills</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-group"><h3>GIS & utility networks</h3><p>ArcGIS Pro, ArcGIS Enterprise, ArcGIS Online, ArcFM, Utility Network concepts, geodatabases, versioned editing and spatial data QA/QC.</p></div>
+        <div class="skill-group"><h3>Remote sensing & mapping</h3><p>ENVI, ERDAS Imagine, SNAP, Google Earth Engine, Global Mapper, satellite imagery, radar analysis, LiDAR and cartography.</p></div>
+        <div class="skill-group"><h3>Automation & ETL</h3><p>Python, ArcPy, ModelBuilder, FME, geoprocessing automation and repeatable GIS workflows.</p></div>
+        <div class="skill-group"><h3>Data & databases</h3><p>PostgreSQL/PostGIS, SQL, geodatabase management, schema validation, domains and data quality control.</p></div>
+        <div class="skill-group"><h3>Programming & analysis</h3><p>Python, pandas, GeoPandas, scikit-learn, MATLAB and spatial analysis.</p></div>
+        <div class="skill-group"><h3>Emerging interests</h3><p>GeoAI, machine learning for geospatial data, spatial intelligence and geospatial digital twins.</p></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head">
+        <div class="section-kicker">Education & professional background</div>
+        <h2>Learning and development</h2>
+      </div>
+      <div class="education">
+        <div class="meta">2026</div>
+        <h3>Master of Engineering (MEng), Geomatics Engineering</h3>
+        <p>University of Calgary</p>
+      </div>
+      <div class="education">
+        <h3>BSc (Hons), Surveying & Geoinformatics</h3>
+        <p>University of Lagos</p>
+      </div>
+      <div class="education">
+        <h3>Professional affiliation</h3>
+        <p>Registered Surveyor (SURCON) · Nigerian Institution of Surveyors (NIS)</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <div class="section-kicker">Let's connect</div>
+          <h2>Interested in geospatial work?</h2>
+          <p>I'm always interested in connecting about GIS, electric utilities, remote sensing and GeoAI.</p>
+        </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/simisola-oyetunde/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Simisola37" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:simisola.oyetunde@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Simisola Oyetunde · Geospatial Systems & GIS Portfolio</div>
+  </footer>
 </body>
 </html>
