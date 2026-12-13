@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Project highlight: automating work-order cloud creation for electric utility GIS using ArcGIS Pro, ArcPy, branch versioning and ArcGIS Enterprise.">
+<meta name="theme-color" content="#18234a">
+<title>WO Cloud Automation | Simisola Oyetunde</title>
+<style>
+:root{--navy:#111d3d;--blue:#3678f5;--teal:#13b8a6;--purple:#8758e8;--coral:#ff7180;--gold:#ffc857;--ink:#1b2942;--muted:#65718a;--paper:#f5f7ff;--line:#e4e9f5;--white:#fff;--shadow:0 18px 48px rgba(31,48,95,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f4f6ff,#fff 48%,#f7fbff);color:var(--ink);font:16px/1.7 Inter,"Segoe UI",Arial,sans-serif}a{color:var(--blue)}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.hero{position:relative;overflow:hidden;isolation:isolate;color:white;padding:76px 0 64px;background:linear-gradient(118deg,#111c3d,#2a438f 44%,#146f9c 75%,#10a89c)}.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}.hero:before{width:420px;height:420px;right:-90px;top:-200px;background:radial-gradient(circle,rgba(255,113,128,.65),rgba(135,88,232,.15) 65%,transparent 70%)}.hero:after{width:350px;height:350px;left:36%;bottom:-270px;background:radial-gradient(circle,rgba(19,184,166,.5),transparent 70%)}
+.eyebrow,.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:900}.eyebrow{color:#b9fff1}.hero h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.03;letter-spacing:-.05em;margin:14px 0}.hero p{max-width:780px;color:#e2eaff;font-size:1.12rem;margin:0}.hero .sub{color:#b8caff;font-size:.94rem;margin-top:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;text-decoration:none;border:1px solid #ffffff77;border-radius:999px;padding:10px 17px;color:white;font-weight:800}.btn.primary{background:linear-gradient(100deg,var(--gold),#ff9b6a);color:#242747;border:0}
+nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:24px;overflow:auto;padding:12px 0}nav a{text-decoration:none;color:#5e6980;font-size:.9rem;font-weight:800;white-space:nowrap}nav a:hover{color:var(--purple)}
+main{padding:46px 0 70px}section{margin:0 0 54px;scroll-margin-top:76px}.kicker{color:var(--purple)}h2{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.2;color:var(--navy);margin:5px 0 12px}h3{color:var(--navy);margin:0 0 8px;line-height:1.3}p{margin:0 0 12px}.lead{max-width:850px;color:var(--muted);font-size:1.05rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:25px}.metric{padding:18px;border-radius:17px;background:white;border:1px solid var(--line);box-shadow:0 8px 25px #243b7710}.metric strong{display:block;font-size:1.2rem;color:#315fd1}.metric:nth-child(2) strong{color:#078d7e}.metric:nth-child(3) strong{color:#8057d8}.metric:nth-child(4) strong{color:#df685c}.metric span{color:var(--muted);font-size:.85rem}
+.visual{background:linear-gradient(135deg,#111d3d,#253f82 60%,#126c7d);padding:22px;border-radius:25px;box-shadow:var(--shadow);color:white;overflow:hidden}.visual-top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.visual-top h3{color:white;margin:0}.illustration-label{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:#d8e8ff;background:#ffffff18;border:1px solid #ffffff38;border-radius:999px;padding:6px 10px}.visual svg{display:block;width:100%;height:auto;max-height:390px}.legend{display:flex;gap:15px;flex-wrap:wrap;color:#dce8ff;font-size:.83rem;margin-top:10px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--gold)}.legend span:nth-child(2):before{background:var(--teal)}.legend span:nth-child(3):before{background:var(--coral)}
+.caption{font-size:.83rem;color:#66728a;margin-top:11px}
+.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{position:relative;background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 8px 24px #243b770d}.step .num{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#eaf0ff;color:#315fd1;font-weight:900;margin-bottom:12px}.step:nth-child(3n+2) .num{background:#e4faf5;color:#078d7e}.step:nth-child(3n) .num{background:#fff0ed;color:#d75f59}.step p{color:var(--muted);font-size:.94rem;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 28px #243b770d}.panel h3{font-size:1.15rem}.panel p,.panel li{color:var(--muted)}ul{padding-left:20px;margin:10px 0 0}li{margin:6px 0}.panel.highlight{border-top:5px solid var(--teal)}.panel.caution{border-top:5px solid var(--gold)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{background:#edf2ff;color:#365ed8;padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:800}.tag:nth-child(3n+2){background:#e4faf5;color:#087e70}.tag:nth-child(3n){background:#f2eaff;color:#714cc4}
+.note{border-left:5px solid var(--gold);background:#fff9e9;padding:18px 20px;border-radius:0 15px 15px 0;color:#625333}.note strong{color:#493b19}
+.footer-cta{background:linear-gradient(115deg,#17234b,#3856a6 55%,#168f91);color:white;border-radius:23px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-cta h2{color:white;margin:0 0 6px}.footer-cta p{color:#e0eaff;margin:0}.footer-cta a{color:white;text-decoration:none;border:1px solid #ffffff80;border-radius:999px;padding:10px 15px;font-weight:800;white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-size:.86rem;padding:25px 0 35px}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.hero{padding:55px 0 48px}.footer-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.workflow{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Project highlight · Electric utility GIS · Automation</div>
+<h1>WO Cloud<br>Creation Automation</h1>
+<p>Turning a multi-step work-order mapping task into a repeatable ArcGIS Pro workflow—from selected utility assets to a dissolved work-area polygon and a verified enterprise feature.</p>
+<div class="sub">A practical geospatial automation project · Python toolbox v3.7 · December 2026</div>
+<div class="actions"><a class="btn primary" href="#workflow">Explore the workflow</a><a class="btn" href="https://simisola37.github.io/">Back to portfolio</a></div>
+</div></header>
+<nav aria-label="Project navigation"><div class="wrap"><a href="#overview">Overview</a><a href="#visual">Visual concept</a><a href="#workflow">Workflow</a><a href="#implementation">Implementation</a><a href="#scope">Scope & learning</a></div></nav>
+<main class="wrap">
+<section id="overview"><div class="kicker">The project</div><h2>Making work-area creation more consistent</h2>
+<p class="lead">The WO Cloud Creation Tool is a Python toolbox for ArcGIS Pro that automates the creation of a work-order cloud from electric utility assets. It takes selected assets, generates a 30-metre buffer around them, dissolves the buffers into one multipart polygon and inserts the resulting feature into an enterprise WO Clouds feature service.</p>
+<p class="lead">The goal is to reduce repetitive manual geoprocessing, keep the work-order area connected to its source assets and make the creation process easier to repeat and validate.</p>
+<div class="metrics">
+<div class="metric"><strong>30 m</strong><span>Buffer distance used around selected assets</span></div>
+<div class="metric"><strong>One</strong><span>Dissolved multipart work-area polygon</span></div>
+<div class="metric"><strong>Branch</strong><span>Private branch version created for the work order</span></div>
+<div class="metric"><strong>Verified</strong><span>Enterprise insertion checked by the workflow</span></div>
+</div></section>
+<section id="visual"><div class="kicker">How the spatial output comes together</div><h2>From utility assets to a WO Cloud</h2>
+<div class="visual"><div class="visual-top"><h3>Conceptual map view</h3><span class="illustration-label">ILLUSTRATIVE DIAGRAM · NOT AN ARCGIS SCREENSHOT</span></div>
+<svg viewBox="0 0 960 350" role="img" aria-labelledby="mapTitle mapDesc">
+<title id="mapTitle">Illustration of selected utility assets becoming a dissolved work-order cloud</title><desc id="mapDesc">Three selected utility assets are shown with overlapping teal buffer circles. The result is a single coral outlined dissolved work-area polygon.</desc>
+<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/></pattern><linearGradient id="cloudFill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ff7180" stop-opacity=".42"/><stop offset="1" stop-color="#ffc857" stop-opacity=".16"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="350" rx="18" fill="#17264d"/><rect x="0" y="0" width="960" height="350" rx="18" fill="url(#grid)"/>
+<g opacity=".35" stroke="#b8d6ff" stroke-width="2" fill="none"><path d="M35 80L240 80L310 140L490 140L590 75L900 75"/><path d="M55 270L220 270L330 210L490 210L670 285L910 285"/><path d="M160 25L160 320M430 20L430 330M760 20L760 330"/></g>
+<g fill="#13b8a6" fill-opacity=".13" stroke="#13b8a6" stroke-width="2" stroke-dasharray="7 6"><circle cx="250" cy="150" r="72"/><circle cx="405" cy="205" r="72"/><circle cx="540" cy="125" r="72"/></g>
+<path d="M185 115 Q210 75 265 82 Q325 67 355 125 Q395 105 435 132 Q490 88 555 98 Q620 110 625 165 Q665 210 615 245 Q585 288 520 266 Q455 298 405 260 Q340 280 305 235 Q245 250 220 210 Q170 185 185 115Z" fill="url(#cloudFill)" stroke="#ff8290" stroke-width="4"/>
+<g fill="#ffc857" stroke="#fff4ce" stroke-width="3"><circle cx="250" cy="150" r="9"/><circle cx="405" cy="205" r="9"/><circle cx="540" cy="125" r="9"/></g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#f5f8ff" font-weight="700"><text x="250" y="48" text-anchor="middle">Selected asset</text><text x="405" y="305" text-anchor="middle">Selected asset</text><text x="540" y="48" text-anchor="middle">Selected asset</text><text x="700" y="160" fill="#ffb8c0">Dissolved</text><text x="700" y="184" fill="#ffb8c0">WO Cloud</text></g>
+<path d="M650 174H685" stroke="#ffc857" stroke-width="3" stroke-linecap="round"/><path d="M677 166L687 174L677 182" fill="none" stroke="#ffc857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="legend"><span>Selected utility assets</span><span>30 m buffers</span><span>Dissolved WO Cloud boundary</span></div></div>
+<p class="caption">This original schematic explains the spatial process only. It is not a captured map, actual asset geometry or a representation of an operational work order.</p>
+</section>
+<section id="workflow"><div class="kicker">The automation sequence</div><h2>What the tool does</h2>
+<div class="workflow">
+<article class="step"><div class="num">01</div><h3>Validate inputs</h3><p>Checks the active ArcGIS Pro project, map context and required work-order parameters before processing.</p></article>
+<article class="step"><div class="num">02</div><h3>Find the assets</h3><p>Supports asset selection through a work-order identifier search or manual selection in the map.</p></article>
+<article class="step"><div class="num">03</div><h3>Build the cloud</h3><p>Creates 30 m buffers around the selected assets, then merges and dissolves them into one multipart polygon.</p></article>
+<article class="step"><div class="num">04</div><h3>Prepare versioning</h3><p>Creates a private branch version for the signed-in Portal user, using the work-order context in the version name.</p></article>
+<article class="step"><div class="num">05</div><h3>Populate enterprise GIS</h3><p>Uses the ArcGIS Enterprise feature service to insert the WO Cloud feature, then checks that the insertion succeeded.</p></article>
+<article class="step"><div class="num">06</div><h3>Finish and clean up</h3><p>Updates the WO Clouds layer to the new branch version and removes temporary shapefiles and intermediate scratch data.</p></article>
+</div></section>
+<section id="implementation"><div class="kicker">Behind the tool</div><h2>Connecting GIS geoprocessing with enterprise services</h2>
+<div class="split">
+<div class="panel highlight"><h3>Spatial processing & data enrichment</h3><ul><li>Uses ArcPy geoprocessing within an ArcGIS Pro Python toolbox.</li><li>Derives the map sheet name from the ArcFM Map Grid.</li><li>Queries the existing WORMS database connection to retrieve work-order information.</li><li>Uses returned information to populate relevant WO Cloud attributes, including crew, description and state-related fields.</li></ul></div>
+<div class="panel"><h3>Enterprise workflow</h3><ul><li>Creates a private branch version for the authenticated Portal user.</li><li>Uses the signed-in ArcGIS Pro authentication context for the enterprise edit request.</li><li>Checks for an existing matching feature before insertion.</li><li>Verifies the new feature and switches the WO Clouds layer to the created branch version.</li></ul></div>
+</div>
+<div class="tags"><span class="tag">ArcGIS Pro 3.5.x</span><span class="tag">ArcPy</span><span class="tag">Python toolbox (.pyt)</span><span class="tag">ArcGIS Enterprise</span><span class="tag">Branch versioning</span><span class="tag">Feature service REST edits</span><span class="tag">WORMS lookup</span><span class="tag">ArcFM Map Grid</span></div>
+</section>
+<section id="scope"><div class="kicker">What I learned</div><h2>Automation is more than running a geoprocessing tool</h2>
+<div class="split">
+<div class="panel"><h3>Technical challenges explored</h3><ul><li>Coordinating local geoprocessing outputs with enterprise feature services.</li><li>Managing branch-version creation and layer version context.</li><li>Handling authentication, duplicate checks and edit verification.</li><li>Combining spatial processing with work-order attribute lookups.</li><li>Designing preflight checks and cleanup so the workflow is easier to run repeatedly.</li></ul></div>
+<div class="panel caution"><h3>Important workflow boundary</h3><p>The tool creates the private branch version and inserts and verifies the WO Cloud feature. <strong>It does not reconcile or post the version.</strong></p><p>The resulting work must be reviewed and validated by the appropriate user. Reconciliation and posting remain a separate, controlled step outside this tool.</p></div>
+</div>
+<div class="note" style="margin-top:18px"><strong>Data protection:</strong> This public project summary intentionally excludes internal service URLs, database identifiers, work-order numbers, usernames, tokens, private schemas and operational asset locations.</div>
+</section>
+<section><div class="footer-cta"><div><h2>More geospatial projects</h2><p>Explore my wider work across electric utility GIS, energy, remote sensing and geospatial automation.</p></div><a href="https://simisola37.github.io/">Visit my portfolio ↗</a></div></section>
+</main>
+<footer>© 2026 Simisola Oyetunde · WO Cloud Creation Automation · Public project overview</footer>
+</body></html>
